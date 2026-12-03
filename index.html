@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Doces e Sonhos | J&M</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="topo" id="inicio">
+        <a href="#inicio" class="logo">
+            <img src="doces.jpeg" alt="Logo Doces e Sonhos">
+            <span>Doces <em>&</em> Sonhos</span>
+        </a>
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#cardapio">Cardápio</a>
+            <a href="#caixinhas">Caixinhas</a>
+            <a href="#sobre">Sobre nós</a>
+            <a href="#contato">Contato</a>
+        </nav>
+
+        <a href="#carrinho" class="carrinho-topo">
+            🛍️ Carrinho (<span id="contador">0</span>)
+        </a>
+    </header>
+
+    <!-- BANNER PRINCIPAL -->
+    <section class="banner">
+        <div class="banner-conteudo">
+            <span class="frase-decorativa">Feitos com amor ♡</span>
+
+            <h1>Uma mordida e você vai se apaixonar.<br>
+                Experimente!</h1>
+
+            <p>Pequenos momentos, grandes delícias.</p>
+
+            <a href="#cardapio" class="botao">
+                Conheça nosso cardápio
+            </a>
+        </div>
+    </section>
+
+    <!-- APRESENTAÇÃO (COM CHOCOLATES E BRIGADEIROS NA DIVISÓRIA) -->
+    <section class="apresentacao">
+        <div class="cascata-chocolate">
+            <div class="chocolate-derretido">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <div class="fio-docinho fio1">
+                <div class="brigadeiro-docinho"></div>
+                <div class="forminha-docinho"></div>
+            </div>
+
+            <div class="fio-docinho fio2">
+                <div class="brigadeiro-docinho"></div>
+                <div class="forminha-docinho"></div>
+            </div>
+
+            <div class="fio-docinho fio3">
+                <div class="brigadeiro-docinho"></div>
+                <div class="forminha-docinho"></div>
+            </div>
+
+            <div class="fio-docinho fio4">
+                <div class="brigadeiro-docinho"></div>
+                <div class="forminha-docinho"></div>
+            </div>
+        </div>
+
+        <span class="detalhe">♡</span>
+        <h2>Um carinho em forma de doce!</h2>
+
+        <p>
+            Cada brigadeiro é preparado com muito carinho,
+            para transformar seus momentos em lembranças especiais.
+        </p>
+    </section>
+
+    <!-- CARDÁPIO -->
+    <section id="cardapio" class="secao">
+        <div class="titulo-secao">
+            <span>Nosso cantinho doce</span>
+            <h2>Conheça nosso cardápio</h2>
+            <p>Escolha seu sabor favorito!</p>
+        </div>
+
+        <div class="grade-produtos" id="lista-produtos">
+            <!-- JavaScript carrega os produtos aqui -->
+        </div>
+    </section>
+
+    <!-- CAIXINHAS -->
+    <section id="caixinhas" class="secao caixinhas">
+        <div class="titulo-secao">
+            <span>Presentes especiais</span>
+            <h2>Monte sua caixinha ♡</h2>
+            <p>Escolha o tamanho e combine seus sabores favoritos.</p>
+        </div>
+
+        <div class="montador">
+            <label for="tamanho-caixa">Escolha sua caixinha:</label>
+
+            <select id="tamanho-caixa">
+                <option value="1">Caixinha individual (1 brigadeiro) - R$ 5,00</option>
+                <option value="4" selected>Caixinha com 4 brigadeiros - R$ 16,00</option>
+                <option value="6">Caixinha com 6 brigadeiros - R$ 22,50</option>
+                <option value="12">Caixinha com 12 brigadeiros - R$ 42,00</option>
+            </select>
+
+            <p class="orientacao">
+                Escolha a quantidade de cada sabor:
+            </p>
+
+            <div id="sabores-caixa">
+                <!-- JavaScript carrega os sabores aqui -->
+            </div>
+
+            <p class="contador-caixa">
+                Quantidade escolhida:
+                <strong id="quantidade-escolhida">0</strong>
+                /
+                <span id="limite-caixa">4</span>
+            </p>
+
+            <p class="preco-caixa" id="preco-caixa">
+                Total: R$ 16,00
+            </p>
+
+            <button class="botao" id="adicionar-caixa" disabled>
+                Escolha mais 4 brigadeiro(s)
+            </button>
+        </div>
+    </section>
+
+    <!-- SOBRE NÓS -->
+    <section id="sobre" class="sobre">
+        <div>
+            <span class="frase-decorativa">Nossa história ♡</span>
+            <h2>Mais que doces, sonhos compartilhados!</h2>
+
+            <p>
+                Somos duas amigas que decidiram transformar
+                o amor pelos doces em um sonho especial.
+                Cada brigadeiro é preparado com dedicação,
+                carinho e muito amor para vocês!
+            </p>
+        </div>
+
+        <div class="sobre-coracao">♡</div>
+    </section>
+
+    <!-- CARRINHO -->
+    <section id="carrinho" class="secao">
+        <div class="titulo-secao">
+            <span>Seus favoritos ♡</span>
+            <h2>Seu carrinho</h2>
+            <p>Confira seus doces antes de finalizar.</p>
+        </div>
+
+        <div class="area-carrinho">
+            <div id="itens-carrinho">
+                <p class="vazio">♡ Seu carrinho está esperando por doces! ♡</p>
+            </div>
+
+            <div class="resumo">
+                <h3>Total do pedido</h3>
+                <p id="total">R$ 0,00</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMULÁRIO -->
+    <section id="contato" class="secao formulario-secao">
+        <div class="titulo-secao">
+            <span>Vamos adoçar seu dia?</span>
+            <h2>Finalize seu pedido 💗</h2>
+            <p>Preencha seus dados para enviar seu pedido.</p>
+        </div>
+
+        <form id="form-cliente">
+
+            <div class="campo">
+                <label for="nome">Nome completo *</label>
+                <input type="text" id="nome"
+                    placeholder="Digite seu nome" required>
+            </div>
+
+            <div class="campo">
+                <label for="telefone">WhatsApp *</label>
+                <input type="tel" id="telefone"
+                    placeholder="(00) 00000-0000" required>
+            </div>
+
+            <div class="campo">
+                <label for="recebimento">Como deseja receber? *</label>
+
+                <select id="recebimento" required>
+                    <option value="">Escolha uma opção</option>
+                    <option value="Retirada">Retirar no local</option>
+                    <option value="Entrega">Receber por entrega</option>
+                </select>
+            </div>
+
+            <div id="dados-entrega" class="campo escondido">
+                <label for="endereco">Endereço de entrega *</label>
+                <input type="text" id="endereco"
+                    placeholder="Rua, número e bairro">
+            </div>
+
+            <div class="campo">
+                <label for="data-pedido">Data desejada *</label>
+                <input type="date" id="data-pedido" required>
+            </div>
+
+            <div class="campo">
+                <label for="pagamento">Forma de pagamento *</label>
+
+                <select id="pagamento" required>
+                    <option value="">Escolha uma opção</option>
+                    <option value="Pix">Pix</option>
+                    <option value="Dinheiro">Dinheiro</option>
+                    <option value="Cartão">Cartão</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="observacao">Observações</label>
+                <textarea id="observacao"
+                    placeholder="Algum detalhe especial sobre seu pedido?"></textarea>
+            </div>
+
+            <button type="submit" class="botao botao-finalizar">
+                Finalizar pedido pelo WhatsApp ♡
+            </button>
+
+            <p class="aviso">
+- Campos obrigatórios.
+            </p>
+        </form>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <h2>♡ Doces e Sonhos ♡</h2>
+        <p>Feitos com amor, especialmente para você!</p>
+
+        <a href="#inicio">Voltar ao início ↑</a>
+
+        <p class="direitos">
+            © 2026 Doces e Sonhos. Todos os direitos reservados.
+        </p>
+    </footer>
+
+    <!-- JAVASCRIPT INTEGRADO -->
+    <script>
+        const produtos = [
+            {
+                id: 1,
+                nome: "Brigadeiro Tradicional",
+                descricao: "Chocolate nobre cremoso coberto com granulado belga.",
+                preco: 8.00,
+                imagem: "briga.jpeg"
+            },
+            {
+                id: 2,
+                nome: "Ninho com Nutella",
+                descricao: "Massa macia de leite Ninho recheada com Nutella pura.",
+                preco: 5.50,
+                imagem: "ninho.jpeg"
+            },
+            {
+                id: 3,
+                nome: "Ferrero Rocher",
+                descricao: "Bombom crocante de chocolate ao leite com creme e avelã.",
+                preco: 4.50,
+                imagem: "rocher.jpeg"
+            },
+            {
+                id: 4,
+                nome: "Morango",
+                descricao: "Brigadeiro rosa delicado com sabor intenso de morango.",
+                preco: 4.50,
+                imagem: "https://teamodoce.com.br/wp-content/uploads/2026/01/Docinho-Bicho-de-Pe.webp"
+            }
+        ];
+
+        const precosCaixas = {
+            1: 5.00,
+            4: 16.00,
+            6: 22.50,
+            12: 42.00
+        };
+
+        let carrinho = [];
+
+        function formatarMoeda(valor) {
+            return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+        }
+
+        // 1. RENDERIZAR CARDÁPIO
+        const listaProdutosEl = document.getElementById("lista-produtos");
+
+        function renderizarCardapio() {
+            listaProdutosEl.innerHTML = "";
+            produtos.forEach((prod) => {
+                const card = document.createElement("div");
+                card.className = "produto";
+                card.innerHTML = `
+                    <img src="${prod.imagem}" alt="${prod.nome}">
+                    <div class="produto-info">
+                        <h3>${prod.nome}</h3>
+                        <p>${prod.descricao}</p>
+                        <div class="preco">${formatarMoeda(prod.preco)} <span style="font-size: 13px; font-weight: normal;">/ 1 unid.</span></div>
+                        <button type="button" class="botao" onclick="adicionarProduto(${prod.id})">
+                            Adicionar ao carrinho ♡
+                        </button>
+                    </div>
+                `;
+                listaProdutosEl.appendChild(card);
+            });
+        }
+
+        function adicionarProduto(id) {
+            const prod = produtos.find((p) => p.id === id);
+            if (!prod) return;
+
+            const itemExistente = carrinho.find((item) => item.nome === prod.nome && !item.detalhes);
+            if (itemExistente) {
+                itemExistente.quantidade += 1;
+            } else {
+                carrinho.push({
+                    nome: prod.nome,
+                    preco: prod.preco,
+                    quantidade: 1,
+                    detalhes: ""
+                });
+            }
+
+            atualizarCarrinho();
+        }
+
+        // 2. MONTADOR DE CAIXINHAS
+        const selectTamanho = document.getElementById("tamanho-caixa");
+        const saboresCaixaEl = document.getElementById("sabores-caixa");
+        const qtdEscolhidaEl = document.getElementById("quantidade-escolhida");
+        const limiteCaixaEl = document.getElementById("limite-caixa");
+        const precoCaixaEl = document.getElementById("preco-caixa");
+        const btnAdicionarCaixa = document.getElementById("adicionar-caixa");
+
+        function renderizarSaboresCaixa() {
+            saboresCaixaEl.innerHTML = "";
+            produtos.forEach((prod, index) => {
+                const linha = document.createElement("div");
+                linha.className = "sabor-linha";
+                linha.innerHTML = `
+                    <span>${prod.nome}</span>
+                    <input type="number" min="0" value="0" data-sabor="${prod.nome}" class="input-sabor" id="sabor-${index}">
+                `;
+                saboresCaixaEl.appendChild(linha);
+            });
+
+            document.querySelectorAll(".input-sabor").forEach((input) => {
+                input.addEventListener("input", atualizarCalculoCaixa);
+            });
+
+            atualizarCalculoCaixa();
+        }
+
+        function atualizarCalculoCaixa() {
+            const limite = parseInt(selectTamanho.value);
+            const precoDaCaixa = precosCaixas[limite];
+            limiteCaixaEl.textContent = limite;
+
+            let soma = 0;
+            document.querySelectorAll(".input-sabor").forEach((input) => {
+                let val = parseInt(input.value) || 0;
+                if (val < 0) val = 0;
+                input.value = val;
+                soma += val;
+            });
+
+            qtdEscolhidaEl.textContent = soma;
+            precoCaixaEl.textContent = `Total: ${formatarMoeda(precoDaCaixa)}`;
+
+            if (soma === limite) {
+                btnAdicionarCaixa.disabled = false;
+                btnAdicionarCaixa.textContent = `Adicionar caixinha (${formatarMoeda(precoDaCaixa)}) ♡`;
+            } else {
+                btnAdicionarCaixa.disabled = true;
+                const faltam = limite - soma;
+                btnAdicionarCaixa.textContent = faltam > 0
+                    ? `Escolha mais ${faltam} brigadeiro(s)`
+                    : `Você passou ${Math.abs(faltam)} brigadeiro(s) do limite`;
+            }
+        }
+
+        selectTamanho.addEventListener("change", atualizarCalculoCaixa);
+
+        btnAdicionarCaixa.addEventListener("click", () => {
+            const limite = parseInt(selectTamanho.value);
+            const precoDaCaixa = precosCaixas[limite];
+
+            let saboresEscolhidos = [];
+            document.querySelectorAll(".input-sabor").forEach((input) => {
+                const qtd = parseInt(input.value) || 0;
+                if (qtd > 0) {
+                    saboresEscolhidos.push(`${qtd}x ${input.dataset.sabor}`);
+                }
+                input.value = 0;
+            });
+
+            carrinho.push({
+                nome: `Caixinha com ${limite} brigadeiros`,
+                preco: precoDaCaixa,
+                quantidade: 1,
+                detalhes: saboresEscolhidos.join(", ")
+            });
+
+            atualizarCalculoCaixa();
+            atualizarCarrinho();
+            document.getElementById("carrinho").scrollIntoView({ behavior: "smooth" });
+        });
+
+        // 3. ATUALIZAR CARRINHO
+        const itensCarrinhoEl = document.getElementById("itens-carrinho");
+        const totalEl = document.getElementById("total");
+        const contadorTopoEl = document.getElementById("contador");
+
+        function atualizarCarrinho() {
+            let totalGeral = 0;
+            let totalItens = 0;
+
+            if (carrinho.length === 0) {
+                itensCarrinhoEl.innerHTML = `<p class="vazio">♡ Seu carrinho está esperando por doces! ♡</p>`;
+                totalEl.textContent = "R$ 0,00";
+                contadorTopoEl.textContent = "0";
+                return;
+            }
+
+            itensCarrinhoEl.innerHTML = "";
+
+            carrinho.forEach((item, index) => {
+                const subtotal = item.preco * item.quantidade;
+                totalGeral += subtotal;
+                totalItens += item.quantidade;
+
+                const div = document.createElement("div");
+                div.className = "item-carrinho";
+                div.innerHTML = `
+                    <div>
+                        <strong>${item.quantidade}x ${item.nome}</strong>
+                        ${item.detalhes ? `<br><small style="color: #6B3E26;">Sabores: ${item.detalhes}</small>` : ""}
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <strong>${formatarMoeda(subtotal)}</strong>
+                        <button type="button" onclick="removerItem(${index})">Remover</button>
+                    </div>
+                `;
+                itensCarrinhoEl.appendChild(div);
+            });
+
+            totalEl.textContent = formatarMoeda(totalGeral);
+            contadorTopoEl.textContent = totalItens;
+        }
+
+        function removerItem(index) {
+            carrinho.splice(index, 1);
+            atualizarCarrinho();
+        }
+
+        // 4. FORMULÁRIO E WHATSAPP
+        const selectRecebimento = document.getElementById("recebimento");
+        const dadosEntregaEl = document.getElementById("dados-entrega");
+        const formCliente = document.getElementById("form-cliente");
+
+        selectRecebimento.addEventListener("change", () => {
+            if (selectRecebimento.value === "Entrega") {
+                dadosEntregaEl.classList.remove("escondido");
+                document.getElementById("endereco").required = true;
+            } else {
+                dadosEntregaEl.classList.add("escondido");
+                document.getElementById("endereco").required = false;
+            }
+        });
+
+        formCliente.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            if (carrinho.length === 0) {
+                alert("Seu carrinho está vazio! Adicione algum doce antes de finalizar.");
+                return;
+            }
+
+            const nome = document.getElementById("nome").value;
+            const telefone = document.getElementById("telefone").value;
+            const recebimento = selectRecebimento.value;
+            const endereco = document.getElementById("endereco").value;
+            const data = document.getElementById("data-pedido").value;
+            const pagamento = document.getElementById("pagamento").value;
+            const obs = document.getElementById("observacao").value;
+
+            let texto = `Olá, *Doces e Sonhos*! Gostaria de fazer um pedido:\n\n`;
+            carrinho.forEach((item) => {
+                texto += `• ${item.quantidade}x ${item.nome} - ${formatarMoeda(item.preco * item.quantidade)}\n`;
+                if (item.detalhes) texto += `   _(${item.detalhes})_\n`;
+            });
+
+            texto += `\n*Total:* ${totalEl.textContent}\n`;
+            texto += `*Cliente:* ${nome} (${telefone})\n`;
+            texto += `*Recebimento:* ${recebimento}\n`;
+            if (recebimento === "Entrega") texto += `*Endereço:* ${endereco}\n`;
+            texto += `*Data:* ${data}\n`;
+            texto += `*Pagamento:* ${pagamento}\n`;
+            if (obs) texto += `*Obs:* ${obs}\n`;
+
+            const numeroWhatsApp = "5511999999999";
+            const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(texto)}`;
+            window.open(url, "_blank");
+        });
+
+        // INICIALIZA TUDO
+        renderizarCardapio();
+        renderizarSaboresCaixa();
+        atualizarCarrinho();
+    </script>
+</body>
+</html> 

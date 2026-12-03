@@ -1,0 +1,806 @@
+/* =========================================================
+   CORES E CONFIGURAÇÕES (PALETA PASTEL & CACAU)
+   ========================================================= */
+:root {
+    --rosa-pastel: #FDE6EB;      /* Rosa clarinho pastel */
+    --rosa-logo: #F9A8B8;        /* Rosa glacê da logo */
+    --rosa-destaque: #E57A92;    /* Rosa médio para detalhes e bordas */
+    --marrom-cacau: #3E1F00;     /* Marrom cacau profundo */
+    --marrom-suave: #6B3E26;     /* Marrom brigadeiro para subtítulos */
+    --creme: #FAF7F0;            /* Fundo creme suave */
+    --branco: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Georgia', serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--creme);
+    color: var(--marrom-cacau);
+}
+
+section {
+    scroll-margin-top: 90px;
+}
+
+/* =========================================================
+   CABEÇALHO E LOGO
+   ========================================================= */
+.topo {
+    background: var(--creme);
+    min-height: 85px;
+    padding: 18px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    border-bottom: 2px solid var(--rosa-pastel);
+    animation: entradaDoce 0.9s ease-out;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: var(--marrom-cacau);
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.03);
+}
+
+.logo span,
+.logo em {
+    color: var(--rosa-destaque);
+    font-style: normal;
+}
+
+.logo img {
+    width: 68px;
+    height: 68px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--rosa-logo);
+    box-shadow: 0 4px 12px rgba(62, 31, 0, 0.15);
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.topo nav a {
+    color: var(--marrom-cacau);
+    text-decoration: none;
+    font-size: 14px;
+    display: inline-block;
+    transition: all 0.35s ease;
+}
+
+.topo nav a:hover {
+    color: var(--rosa-destaque);
+    transform: translateY(-5px) rotate(-2deg);
+    text-shadow: 0 3px 8px rgba(62, 31, 0, 0.2);
+}
+
+.carrinho-topo {
+    position: relative;
+    overflow: hidden;
+    background: var(--marrom-cacau);
+    color: var(--rosa-pastel);
+    text-decoration: none;
+    padding: 12px 18px;
+    border-radius: 25px;
+    border: 2px solid var(--rosa-logo);
+    font-size: 13px;
+    font-weight: bold;
+    animation: chocolatePulse 2.5s infinite;
+    transition: all 0.3s ease;
+}
+
+.carrinho-topo:hover {
+    transform: translateY(-6px) scale(1.09) rotate(-2deg);
+    background: var(--rosa-destaque);
+    color: var(--branco);
+    box-shadow: 0 8px 20px rgba(62, 31, 0, 0.35);
+}
+
+.carrinho-topo::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.35),
+        transparent
+    );
+    animation: brilhoChocolate 3s infinite;
+}
+
+@keyframes chocolatePulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(249, 168, 184, 0.45);
+    }
+    50% {
+        box-shadow: 0 0 0 7px rgba(249, 168, 184, 0);
+    }
+}
+
+@keyframes brilhoChocolate {
+    0% { left: -100%; }
+    60%, 100% { left: 150%; }
+}
+
+@keyframes entradaDoce {
+    from {
+        opacity: 0;
+        transform: translateY(-18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================================
+   BANNER PRINCIPAL
+   ========================================================= */
+.banner {
+    min-height: 490px;
+    background:
+        linear-gradient(90deg, rgba(62, 31, 0, 0.80), rgba(62, 31, 0, 0.20)),
+        url("https://images.unsplash.com/photo-1481391319762-47dff72954d9?auto=format&fit=crop&w=1800&q=85");
+    background-position: center;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    padding: 60px 10%;
+    color: var(--branco);
+}
+
+.banner-conteudo {
+    max-width: 650px;
+}
+
+.frase-decorativa {
+    color: var(--rosa-logo);
+    font-style: italic;
+    font-size: 18px;
+}
+
+.banner h1 {
+    font-size: clamp(35px, 5vw, 58px);
+    line-height: 1.15;
+    margin: 18px 0;
+}
+
+.banner p {
+    font-size: 19px;
+    margin-bottom: 30px;
+    color: var(--rosa-pastel);
+}
+
+/* =========================================================
+   BOTÕES
+   ========================================================= */
+.botao {
+    display: inline-block;
+    background: var(--rosa-logo);
+    color: var(--marrom-cacau);
+    font-weight: bold;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 30px;
+    font-size: 15px;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(62, 31, 0, 0.15);
+    transition: 0.3s;
+}
+
+.botao:hover {
+    background: var(--marrom-cacau);
+    color: var(--rosa-pastel);
+    transform: translateY(-3px);
+}
+
+/* =========================================================
+   APRESENTAÇÃO + CASCATA DE CHOCOLATE NA DIVISÓRIA
+   ========================================================= */
+.apresentacao {
+    position: relative;
+    overflow: visible;
+    text-align: center;
+    padding: 135px 20px 65px 20px;
+    background: var(--rosa-pastel);
+}
+
+.apresentacao > *:not(.cascata-chocolate) {
+    position: relative;
+    z-index: 2;
+}
+
+.cascata-chocolate {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 180px;
+    pointer-events: none;
+    z-index: 20;
+}
+
+.chocolate-derretido {
+    position: absolute;
+    top: -9px;
+    left: 0;
+    width: 100%;
+    height: 18px;
+    background: var(--marrom-cacau);
+    box-shadow: 0 3px 8px rgba(62, 31, 0, 0.35);
+    z-index: 2;
+}
+
+.chocolate-derretido span {
+    position: absolute;
+    top: 10px;
+    width: 25px;
+    height: 45px;
+    background: var(--marrom-cacau);
+    border-radius: 0 0 50% 50%;
+}
+
+.chocolate-derretido span:nth-child(1) { left: 8%; height: 55px; }
+.chocolate-derretido span:nth-child(2) { left: 30%; height: 35px; }
+.chocolate-derretido span:nth-child(3) { left: 52%; height: 65px; }
+.chocolate-derretido span:nth-child(4) { left: 75%; height: 42px; }
+.chocolate-derretido span:nth-child(5) { left: 92%; height: 58px; }
+
+.fio-docinho {
+    position: absolute;
+    top: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-origin: top center;
+    animation: balancoDoce 3s ease-in-out infinite;
+    z-index: 3;
+}
+
+.fio-docinho::before {
+    content: "";
+    width: 2px;
+    height: 75px;
+    background: var(--marrom-suave);
+}
+
+.brigadeiro-docinho {
+    width: 37px;
+    height: 34px;
+    border-radius: 50%;
+    background:
+        radial-gradient(ellipse at 30% 25%, #8c4a27, transparent 35%),
+        repeating-linear-gradient(
+            45deg,
+            #542908 0px,
+            #542908 4px,
+            #733910 5px,
+            #3E1F00 7px
+        );
+    box-shadow: 2px 5px 8px rgba(62, 31, 0, 0.35);
+}
+
+.forminha-docinho {
+    width: 43px;
+    height: 18px;
+    background: repeating-linear-gradient(
+        90deg,
+        var(--rosa-logo) 0px,
+        var(--rosa-logo) 5px,
+        var(--rosa-pastel) 6px,
+        var(--rosa-destaque) 8px
+    );
+    clip-path: polygon(0 0, 100% 0, 85% 100%, 15% 100%);
+    border-radius: 0 0 8px 8px;
+}
+
+.fio1 { left: 12%; animation-delay: 0s; }
+.fio2 { left: 34%; animation-delay: 0.5s; }
+.fio3 { right: 32%; animation-delay: 1s; }
+.fio4 { right: 10%; animation-delay: 1.5s; }
+
+@keyframes balancoDoce {
+    0%, 100% { rotate: -5deg; }
+    50% { rotate: 5deg; }
+}
+
+.detalhe {
+    font-size: 35px;
+    color: var(--rosa-destaque);
+}
+
+.apresentacao h2 {
+    font-size: 29px;
+    margin: 15px 0;
+    color: var(--marrom-cacau);
+}
+
+.apresentacao p {
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.8;
+    color: var(--marrom-suave);
+}
+
+/* =========================================================
+   TÍTULOS DAS SEÇÕES
+   ========================================================= */
+.secao {
+    padding: 75px 6%;
+}
+
+.titulo-secao {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.titulo-secao span {
+    color: var(--rosa-destaque);
+    font-style: italic;
+    font-size: 17px;
+}
+
+.titulo-secao h2 {
+    font-size: 34px;
+    margin: 12px 0;
+    color: var(--marrom-cacau);
+}
+
+.titulo-secao p {
+    color: var(--marrom-suave);
+}
+
+/* =========================================================
+   PRODUTOS E PREÇOS (CARDÁPIO)
+   ========================================================= */
+.grade-produtos {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.produto {
+    background: var(--branco);
+    border-radius: 18px;
+    border: 1px solid var(--rosa-pastel);
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(62, 31, 0, 0.06);
+    text-align: center;
+    transition: 0.3s;
+}
+
+.produto:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px rgba(229, 122, 146, 0.25);
+    border-color: var(--rosa-logo);
+}
+
+.produto img {
+    width: 100%;
+    height: 205px;
+    object-fit: cover;
+    background: var(--rosa-pastel);
+}
+
+.produto-info {
+    padding: 22px 15px;
+}
+
+.produto h3 {
+    font-size: 21px;
+    margin-bottom: 10px;
+    color: var(--marrom-cacau);
+}
+
+.produto p {
+    font-size: 14px;
+    color: var(--marrom-suave);
+    min-height: 38px;
+    line-height: 1.5;
+}
+
+/* ETIQUETA DE PREÇO NOS CARDS */
+.produto .preco,
+.produto-info .preco {
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 6px;
+    background: var(--rosa-pastel);
+    color: var(--marrom-cacau);
+    border: 1.5px dashed var(--rosa-destaque);
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-family: 'Georgia', serif;
+    font-size: 19px;
+    font-weight: bold;
+    margin: 15px 0;
+    min-height: auto;
+    box-shadow: 0 3px 8px rgba(62, 31, 0, 0.06);
+}
+
+/* "/ 1 unid." COM EXATAMENTE A MESMA FONTE E ESTILO DO PREÇO */
+.produto .preco .unidade-preco,
+.produto-info .preco .unidade-preco {
+    font-family: inherit;
+    font-size: 1em;
+    font-weight: inherit;
+    color: inherit;
+    opacity: 1;
+    white-space: nowrap;
+}
+
+.produto button {
+    width: 100%;
+}
+
+/* =========================================================
+   CAIXINHAS E PREÇO DA CAIXA
+   ========================================================= */
+.caixinhas {
+    background: var(--rosa-pastel);
+}
+
+.montador {
+    max-width: 620px;
+    margin: auto;
+    padding: 35px;
+    background: var(--branco);
+    border-radius: 20px;
+    border: 2px solid var(--rosa-logo);
+    box-shadow: 0 5px 20px rgba(62, 31, 0, 0.08);
+}
+
+.montador label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 12px;
+    color: var(--marrom-cacau);
+}
+
+.montador select,
+.campo input,
+.campo select,
+.campo textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--rosa-logo);
+    border-radius: 10px;
+    font-size: 15px;
+    background: var(--creme);
+    color: var(--marrom-cacau);
+}
+
+.orientacao {
+    margin: 25px 0 15px;
+    color: var(--marrom-suave);
+}
+
+.sabor-linha {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--rosa-pastel);
+    gap: 12px;
+}
+
+.sabor-linha input {
+    width: 75px;
+    padding: 9px;
+    border: 1px solid var(--rosa-logo);
+    border-radius: 8px;
+    text-align: center;
+}
+
+.contador-caixa {
+    margin: 20px 0 10px;
+}
+
+/* PAINEL DE PREÇO DA CAIXINHA */
+.preco-caixa {
+    background: var(--creme);
+    border: 1.5px dashed var(--rosa-destaque);
+    border-radius: 14px;
+    padding: 12px 18px;
+    text-align: center;
+    font-size: 22px;
+    color: var(--marrom-cacau);
+    font-weight: bold;
+    margin: 18px 0 22px 0;
+}
+
+.montador button {
+    width: 100%;
+}
+
+.montador button:disabled {
+    background: #e2cfd3;
+    color: #9e8489;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* =========================================================
+   SOBRE NÓS (COM BRILHO ROSA)
+   ========================================================= */
+.sobre {
+    padding: 85px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    background: var(--marrom-cacau);
+    color: var(--creme);
+}
+
+.sobre .frase-decorativa {
+    color: #FFB6C8;
+    text-shadow: 0 0 12px rgba(249, 168, 184, 0.65);
+}
+
+.sobre h2 {
+    font-size: 35px;
+    margin: 18px 0;
+    color: #FFB6C8;
+    text-shadow:
+        0 0 10px rgba(249, 168, 184, 0.55),
+        0 0 22px rgba(229, 122, 146, 0.35);
+}
+
+.sobre p {
+    line-height: 1.9;
+    max-width: 700px;
+    color: var(--rosa-pastel);
+}
+
+.sobre-coracao {
+    color: #FFB6C8;
+    font-size: 140px;
+    text-shadow:
+        0 0 15px rgba(249, 168, 184, 0.65),
+        0 0 30px rgba(229, 122, 146, 0.4);
+}
+
+/* =========================================================
+   CARRINHO E PREÇO TOTAL
+   ========================================================= */
+.area-carrinho {
+    max-width: 750px;
+    margin: auto;
+    background: var(--branco);
+    border-radius: 22px;
+    border: 2px solid var(--rosa-logo);
+    border-top: 8px solid var(--marrom-cacau);
+    padding: 32px;
+    box-shadow: 0 8px 25px rgba(62, 31, 0, 0.08);
+}
+
+.vazio {
+    text-align: center;
+    padding: 35px 20px;
+    background: var(--creme);
+    border: 2px dashed var(--rosa-logo);
+    border-radius: 15px;
+    color: var(--marrom-suave);
+    font-style: italic;
+}
+
+.item-carrinho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 12px;
+    border-bottom: 1px solid var(--rosa-pastel);
+    flex-wrap: wrap;
+}
+
+.item-carrinho button {
+    border: 1px solid var(--rosa-logo);
+    background: var(--rosa-pastel);
+    color: var(--marrom-cacau);
+    font-weight: bold;
+    padding: 8px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.item-carrinho button:hover {
+    background: var(--marrom-cacau);
+    color: var(--rosa-pastel);
+}
+
+.resumo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 25px;
+    padding: 18px 24px;
+    background: var(--rosa-pastel);
+    border-radius: 15px;
+    border: 1px solid var(--rosa-logo);
+}
+
+.resumo h3 {
+    font-size: 19px;
+    color: var(--marrom-cacau);
+}
+
+.resumo p {
+    color: var(--marrom-cacau);
+    font-size: 28px;
+    font-weight: bold;
+    margin: 0;
+}
+
+/* =========================================================
+   FORMULÁRIO
+   ========================================================= */
+.formulario-secao {
+    background: var(--rosa-pastel);
+}
+
+#form-cliente {
+    max-width: 620px;
+    margin: auto;
+    padding: 35px;
+    background: var(--branco);
+    border-radius: 20px;
+    border: 2px solid var(--rosa-logo);
+    box-shadow: 0 5px 20px rgba(62, 31, 0, 0.08);
+}
+
+.campo {
+    margin-bottom: 20px;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 9px;
+    font-weight: bold;
+    font-size: 14px;
+    color: var(--marrom-cacau);
+}
+
+.campo textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.escondido {
+    display: none;
+}
+
+.botao-finalizar {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.aviso {
+    margin-top: 15px;
+    font-size: 12px;
+    color: var(--marrom-suave);
+    text-align: center;
+}
+
+/* =========================================================
+   RODAPÉ
+   ========================================================= */
+footer {
+    background: var(--marrom-cacau);
+    color: var(--creme);
+    text-align: center;
+    padding: 45px 20px;
+    border-top: 4px solid var(--rosa-logo);
+}
+
+footer h2 {
+    color: var(--rosa-logo);
+    margin-bottom: 15px;
+}
+
+footer a {
+    display: inline-block;
+    margin: 20px;
+    color: var(--rosa-pastel);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+footer a:hover {
+    color: var(--rosa-logo);
+}
+
+.direitos {
+    font-size: 12px;
+    color: #d6b6bd;
+    margin-top: 20px;
+}
+
+/* =========================================================
+   RESPONSIVIDADE
+   ========================================================= */
+@media (max-width: 950px) {
+    .grade-produtos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .topo {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 600px) {
+    .grade-produtos {
+        grid-template-columns: 1fr;
+    }
+
+    .banner {
+        min-height: 400px;
+        padding: 35px 7%;
+    }
+
+    .banner h1 {
+        font-size: 36px;
+    }
+
+    .titulo-secao h2 {
+        font-size: 27px;
+    }
+
+    .sobre {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .sobre-coracao {
+        font-size: 85px;
+    }
+
+    .montador,
+    #form-cliente {
+        padding: 22px;
+    }
+
+    nav {
+        gap: 14px;
+    }
+} 
